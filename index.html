@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saxophone Altissimo Fingering Survey</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (Zero external dependencies, pure CSS)
+       ========================================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-med: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --navy: #0f172a;
+      --navy-hover: #1e293b;
+      --brass: #d97706;
+      --brass-dark: #92400e;
+      --brass-soft: #fffbeb;
+      --brass-border: #fde68a;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       HEADER BAR
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-horn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-progress {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER & CARDS
+       ========================================================================= */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .card-desc {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 18px 0;
+    }
+
+    /* =========================================================================
+       STEP 1: FORM CONTROLS & RADIO CARDS
+       ========================================================================= */
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .req-star {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .horn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    .horn-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-med);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      user-select: none;
+      text-align: center;
+    }
+
+    .horn-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .horn-option:hover {
+      border-color: var(--brass);
+      background: #fffdf7;
+    }
+
+    .horn-option.selected {
+      border-color: var(--brass);
+      background: var(--brass-soft);
+      color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18);
+    }
+
+    .horn-radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--border-med);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .horn-option.selected .horn-radio-dot {
+      border-color: var(--brass);
+    }
+
+    .horn-option.selected .horn-radio-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-med);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--brass);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+    }
+
+    .text-input.input-error, .horn-grid.input-error {
+      border-color: var(--danger);
+      background-color: var(--danger-soft);
+    }
+
+    .field-error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .field-error-msg.visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       STEP 2: PITCH TABS & FINGERING BUILDER
+       ========================================================================= */
+    .pitch-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pitch-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pitch-tab:hover {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    .pitch-tab.has-data {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #065f46;
+    }
+
+    .pitch-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .pitch-tab.active .tab-check {
+      background: #fbbf24;
+      color: var(--navy);
+    }
+
+    .pitch-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+
+    .pitch-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pitch-heading {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .concert-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .slots-grid.single-slot {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .slot-card {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: #fbfcfd;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slot-card.alternate-slot {
+      border-color: var(--brass-border);
+      background: #fffdf9;
+    }
+
+    .slot-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slot-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .slot-badge.alt {
+      background: var(--brass);
+    }
+
+    .slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-med);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .btn-brass-outline {
+      border-color: var(--brass);
+      background: var(--brass-soft);
+      color: var(--brass-dark);
+      font-weight: 700;
+    }
+
+    .btn-brass-outline:hover {
+      background: #fef3c7;
+    }
+
+    .btn-danger-ghost {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: #ffffff;
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--danger-soft);
+    }
+
+    .btn-primary {
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--brass);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: #b45309;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-hover);
+    }
+
+    /* SVG Diagram Styling */
+    .diagram-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sax-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sax-key {
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+
+    .sax-key:hover {
+      opacity: 0.88;
+    }
+
+    .sax-key-text {
+      pointer-events: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .readout-bar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      text-align: center;
+    }
+
+    .readout-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .readout-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brass-dark);
+      word-break: break-word;
+    }
+
+    .readout-value.empty {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .pitch-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* =========================================================================
+       STEP 3: REVIEW, ALERTS & JSON PREVIEW
+       ========================================================================= */
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+
+    .summary-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .summary-notes-list {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .alert-box {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .alert-box.visible {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger-border);
+      color: #991b1b;
+    }
+
+    .alert-success {
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--emerald-border);
+      color: #065f46;
+    }
+
+    .alert-title {
+      font-weight: 800;
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .submit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .json-panel {
+      display: none;
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .json-panel.visible {
+      display: block;
+    }
+
+    .json-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .json-panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fbbf24;
+    }
+
+    .json-pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      max-height: 320px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 680px) {
+      .card {
+        padding: 18px 16px;
+      }
+      .horn-grid, .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .slots-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SAX</div>
+        <div>
+          <h1 class="brand-title">Saxophone Altissimo Fingering Survey</h1>
+          <p class="brand-sub">Interactive key diagram for working saxophonists</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="header-horn-pill" class="pill-horn">Alto Saxophone (Eb)</span>
+        <span id="header-progress-pill" class="pill-progress">0 of 10 pitches filled</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Intro Banner -->
+    <section class="card">
+      <h2 class="card-title" style="font-size: 24px;">Altissimo Fingering Chart Builder</h2>
+      <p class="card-desc">
+        Click or tap the saxophone keys directly on the diagram below to record the altissimo fingerings you use on the job.
+        Pressed keys highlight in <strong style="color: var(--brass-dark);">Brass Gold</strong>. Complete your player/horn details first,
+        then fill in any written pitches from <strong>F#6</strong> through <strong>D#7 / Eb7</strong>.
+      </p>
+    </section>
+
+    <!-- STEP 1: Player & Horn Setup (All Fields Required, NO Anonymous Option) -->
+    <section class="card" id="step-1-card">
+      <span class="step-kicker">Step 1</span>
+      <h2 class="card-title">Player &amp; Horn Setup</h2>
+      <p class="card-desc">All fields below are required before submitting your survey.</p>
+
+      <div class="divider"></div>
+
+      <!-- 1. Horn Voice -->
+      <div class="field-group">
+        <label class="field-label">
+          1. Horn Voice <span class="req-star">*</span>
+        </label>
+        <div id="horn-voice-group" class="horn-grid" role="radiogroup" aria-label="Horn Voice">
+          <label class="horn-option selected" data-horn="Alto Saxophone (Eb)">
+            <input type="radio" name="hornVoice" value="Alto Saxophone (Eb)" checked />
+            <span class="horn-radio-dot"></span>
+            <span>Alto Saxophone (Eb)</span>
+          </label>
+          <label class="horn-option" data-horn="Tenor Saxophone (Bb)">
+            <input type="radio" name="hornVoice" value="Tenor Saxophone (Bb)" />
+            <span class="horn-radio-dot"></span>
+            <span>Tenor Saxophone (Bb)</span>
+          </label>
+        </div>
+        <div id="error-horn" class="field-error-msg">Please select either Alto Saxophone (Eb) or Tenor Saxophone (Bb).</div>
+      </div>
+
+      <!-- 2. Sax Brand/Model/Year & 3. Name/Handle -->
+      <div class="two-col-grid">
+        <div class="field-group">
+          <label class="field-label" for="sax-model-input">
+            2. Sax Brand, Model &amp; Approximate Year <span class="req-star">*</span>
+          </label>
+          <input
+            type="text"
+            id="sax-model-input"
+            class="text-input"
+            placeholder="e.g., Selmer Mark VI (~1968), Yamaha YAS-62, Yanagisawa TWO10"
+            required
+          />
+          <div id="error-model" class="field-error-msg">Please enter your saxophone brand, model, and approximate year.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="player-name-input">
+            3. Your Name or Handle <span class="req-star">*</span>
+          </label>
+          <input
+            type="text"
+            id="player-name-input"
+            class="text-input"
+            placeholder="Enter your full name or professional handle"
+            required
+          />
+          <div id="error-name" class="field-error-msg">Please enter your name or handle (submissions require attribution).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Interactive Altissimo Fingering Chart Builder -->
+    <section aria-labelledby="step-2-heading">
+      <div style="margin-bottom: 12px; padding: 0 2px;">
+        <span class="step-kicker">Step 2</span>
+        <h2 class="card-title" id="step-2-heading">Interactive Altissimo Fingering Chart Builder</h2>
+        <p class="card-desc">Select a pitch tab below and toggle keys on the diagram (player's perspective).</p>
+      </div>
+
+      <!-- Pitch Selector Tabs -->
+      <div id="pitch-tabs" class="pitch-tabs" role="tablist" aria-label="Altissimo Pitches"></div>
+
+      <!-- Active Pitch Card Container -->
+      <div id="active-pitch-container" style="margin-top: 16px;"></div>
+    </section>
+
+    <!-- STEP 3: Review & Submit -->
+    <section class="card" id="step-3-card">
+      <span class="step-kicker">Step 3</span>
+      <h2 class="card-title">Review &amp; Submit</h2>
+      <p class="card-desc">Verify your completed pitches and submit your fingerings.</p>
+
+      <div class="divider"></div>
+
+      <!-- Summary Strip -->
+      <div class="summary-strip">
+        <div id="summary-count-text" class="summary-count">0 of 10 pitches filled</div>
+        <div id="summary-filled-list" class="summary-notes-list">No pitches entered yet</div>
+      </div>
+
+      <!-- Validation Error Banner -->
+      <div id="submit-error-box" class="alert-box alert-error" role="alert">
+        <p class="alert-title">Please fix the following before submitting:</p>
+        <div id="submit-error-detail"></div>
+      </div>
+
+      <!-- Submission Confirmation Banner -->
+      <div id="submit-success-box" class="alert-box alert-success" role="status">
+        <p class="alert-title">Survey Submitted Successfully!</p>
+        <div id="submit-success-detail"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="submit-actions">
+        <button type="button" id="submit-survey-btn" class="btn btn-primary">
+          Submit Altissimo Survey
+        </button>
+        <button type="button" id="toggle-json-btn" class="btn">
+          Preview Raw JSON Payload
+        </button>
+      </div>
+
+      <!-- Collapsible Raw JSON Payload Panel -->
+      <div id="json-panel" class="json-panel">
+        <div class="json-panel-header">
+          <span class="json-panel-title">Raw JSON Payload</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="copy-json-btn" class="btn btn-sm btn-navy">Copy JSON</button>
+            <button type="button" id="hide-json-btn" class="btn btn-sm">Hide</button>
+          </div>
+        </div>
+        <pre id="json-code" class="json-pre"></pre>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Saxophone Altissimo Fingering Survey &bull; Single-File Interactive Diagram
+    </div>
+
+  </main>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlUT8diJNU3Ns_WYF_1IdeM7hZ6OzFP-LAhybd4qvLvD4eojClqRM9lZZe5ZUbb7lHwA/exec";
+
+    // =========================================================================
+    // PITCH DEFINITIONS & CONCERT TRANSPOSITIONS
+    // =========================================================================
+    const PITCHES = [
+      {
+        id: "F#6",
+        label: "F#6",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert A5",
+          "Tenor Saxophone (Bb)": "Concert E5"
+        }
+      },
+      {
+        id: "G6",
+        label: "G6",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert Bb5",
+          "Tenor Saxophone (Bb)": "Concert F5"
+        }
+      },
+      {
+        id: "G#6",
+        label: "G#6",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert B5",
+          "Tenor Saxophone (Bb)": "Concert F#5 / Gb5"
+        }
+      },
+      {
+        id: "A6",
+        label: "A6",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert C6",
+          "Tenor Saxophone (Bb)": "Concert G5"
+        }
+      },
+      {
+        id: "A#6",
+        label: "A#6",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert C#6 / Db6",
+          "Tenor Saxophone (Bb)": "Concert G#5 / Ab5"
+        }
+      },
+      {
+        id: "B6",
+        label: "B6",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert D6",
+          "Tenor Saxophone (Bb)": "Concert A5"
+        }
+      },
+      {
+        id: "C7",
+        label: "C7",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert Eb6",
+          "Tenor Saxophone (Bb)": "Concert Bb5"
+        }
+      },
+      {
+        id: "C#7",
+        label: "C#7",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert E6",
+          "Tenor Saxophone (Bb)": "Concert B5"
+        }
+      },
+      {
+        id: "D7",
+        label: "D7",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert F6",
+          "Tenor Saxophone (Bb)": "Concert C6"
+        }
+      },
+      {
+        id: "D#7/Eb7",
+        label: "D#7/Eb7",
+        concert: {
+          "Alto Saxophone (Eb)": "Concert F#6 / Gb6",
+          "Tenor Saxophone (Bb)": "Concert C#6 / Db6"
+        }
+      }
+    ];
+
+    // Canonical key order and readable labels for clean JSON and text readouts
+    const KEY_DEFS = [
+      { id: "oct", label: "Octave" },
+      { id: "front_f", label: "Front F" },
+      { id: "palm_f", label: "Palm F" },
+      { id: "palm_eb", label: "Palm Eb" },
+      { id: "palm_d", label: "Palm D" },
+      { id: "lh1", label: "1" },
+      { id: "bis", label: "Bis" },
+      { id: "lh2", label: "2" },
+      { id: "lh3", label: "3" },
+      { id: "lh_g_sharp", label: "G#" },
+      { id: "lh_c_sharp", label: "C#" },
+      { id: "lh_b", label: "B" },
+      { id: "lh_bb", label: "LH Bb" },
+      { id: "rh1", label: "4" },
+      { id: "rh2", label: "5" },
+      { id: "rh3", label: "6" },
+      { id: "side_tc", label: "Side E" },
+      { id: "side_bb", label: "Side C" },
+      { id: "side_ta", label: "Side Bb" },
+      { id: "aux_f_sharp", label: "F#" },
+      { id: "trill", label: "Trill" },
+      { id: "low_eb", label: "Low Eb" },
+      { id: "low_c", label: "Low C" }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      hornVoice: "Alto Saxophone (Eb)",
+      saxModelYear: "",
+      respondentName: "",
+      activePitchIndex: 0,
+      fingerings: {}
+    };
+
+    PITCHES.forEach(p => {
+      state.fingerings[p.id] = [{ keys: [] }];
+    });
+
+    // =========================================================================
+    // DATA FORMATTING HELPERS
+    // =========================================================================
+    function formatKeyReadout(keys) {
+      if (!keys || keys.length === 0) return "No keys selected";
+      const ordered = KEY_DEFS.filter(k => keys.includes(k.id)).map(k => k.label);
+      return ordered.join(" + ");
+    }
+
+    function isPitchFilled(pitchId) {
+      const slots = state.fingerings[pitchId] || [];
+      return slots.some(slot => slot.keys && slot.keys.length > 0);
+    }
+
+    function getFilledPitches() {
+      return PITCHES.filter(p => isPitchFilled(p.id));
+    }
+
+    function buildSubmissionPayload() {
+      const altissimoFingerings = {};
+      let completedPitchCount = 0;
+
+      PITCHES.forEach(pitch => {
+        const validSlots = (state.fingerings[pitch.id] || [])
+          .filter(slot => slot.keys && slot.keys.length > 0)
+          .map((slot, idx) => {
+            const orderedKeys = KEY_DEFS.filter(k => slot.keys.includes(k.id)).map(k => k.id);
+            return {
+              fingeringNumber: idx + 1,
+              type: idx === 0 ? "Primary" : "Alternate",
+              keys: orderedKeys,
+              formattedReadout: formatKeyReadout(orderedKeys)
+            };
+          });
+
+        if (validSlots.length > 0) {
+          completedPitchCount += 1;
+          altissimoFingerings[pitch.id] = {
+            writtenPitch: pitch.label,
+            concertPitch: pitch.concert[state.hornVoice],
+            fingerings: validSlots
+          };
+        }
+      });
+
+      return {
+        submittedAt: new Date().toISOString(),
+        playerSetup: {
+          hornVoice: state.hornVoice,
+          saxModelYear: state.saxModelYear.trim(),
+          respondentName: state.respondentName.trim()
+        },
+        completedPitchCount,
+        altissimoFingerings
+      };
+    }
+
+    // =========================================================================
+    // INTERACTIVE SVG SAXOPHONE DIAGRAM GENERATOR
+    // =========================================================================
+    function renderSaxSvg(pitchId, slotIdx, selectedKeys) {
+      const activeSet = new Set(selectedKeys || []);
+
+      function rectKey(keyId, x, y, w, h, rx, label, fontSize = 10) {
+        const isActive = activeSet.has(keyId);
+        const fill = isActive ? "#d97706" : "#f1f5f9";
+        const stroke = isActive ? "#92400e" : "#475569";
+        const textFill = isActive ? "#ffffff" : "#1e293b";
+        const cx = x + w / 2;
+        const cy = y + h / 2 + fontSize * 0.35;
+
+        return `
+          <g class="sax-key" role="button" tabindex="0" aria-pressed="${isActive}"
+             data-pitch="${pitchId}" data-slot="${slotIdx}" data-key="${keyId}">
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"
+                  fill="${fill}" stroke="${stroke}" stroke-width="1.75" />
+            <text x="${cx}" y="${cy}" text-anchor="middle" font-size="${fontSize}"
+                  font-weight="700" fill="${textFill}" class="sax-key-text">${label}</text>
+          </g>
+        `;
+      }
+
+      function circleKey(keyId, cx, cy, r, label, fontSize = 11) {
+        const isActive = activeSet.has(keyId);
+        const fill = isActive ? "#d97706" : "#f1f5f9";
+        const stroke = isActive ? "#92400e" : "#475569";
+        const textFill = isActive ? "#ffffff" : "#1e293b";
+        const ty = cy + fontSize * 0.35;
+
+        return `
+          <g class="sax-key" role="button" tabindex="0" aria-pressed="${isActive}"
+             data-pitch="${pitchId}" data-slot="${slotIdx}" data-key="${keyId}">
+            <circle cx="${cx}" cy="${cy}" r="${r}"
+                    fill="${fill}" stroke="${stroke}" stroke-width="1.75" />
+            <text x="${cx}" y="${ty}" text-anchor="middle" font-size="${fontSize}"
+                  font-weight="700" fill="${textFill}" class="sax-key-text">${label}</text>
+          </g>
+        `;
+      }
+
+      return `
+        <svg class="sax-svg" viewBox="0 0 260 422" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive saxophone key diagram">
+          <!-- Subtle Column Guide Labels -->
+          <text x="68" y="16" text-anchor="middle" font-size="8.5" font-weight="700" fill="#94a3b8" letter-spacing="0.06em">LH PALM / PINKY</text>
+          <text x="195" y="16" text-anchor="middle" font-size="8.5" font-weight="700" fill="#94a3b8" letter-spacing="0.06em">RH SIDE / LOW</text>
+
+          <!-- Octave Key (Thumb) -->
+          ${rectKey("oct", 121, 26, 28, 24, 12, "Oct", 10)}
+
+          <!-- Front F (High F / Teardrop) -->
+          ${circleKey("front_f", 135, 74, 11, "FF", 9.5)}
+
+          <!-- Left-Hand Palm Keys (Mirrored to left side of main stack x=135; F & D equidistant at center x=86, Eb further at x=62) -->
+          ${rectKey("palm_f", 74, 84, 24, 30, 10, "F", 10)}
+          ${rectKey("palm_eb", 50, 118, 24, 30, 10, "Eb", 9.5)}
+          ${rectKey("palm_d", 74, 152, 24, 30, 10, "D", 10)}
+
+          <!-- Left-Hand Main Stack (1, Bis, 2, 3) -->
+          ${circleKey("lh1", 135, 110, 17, "1", 12)}
+          ${circleKey("bis", 153, 132, 10, "Bis", 8.5)}
+          ${circleKey("lh2", 135, 154, 17, "2", 12)}
+          ${circleKey("lh3", 135, 194, 17, "3", 12)}
+
+          <!-- Left-Hand Pinky Table: G# on top, C# & B in middle, Bb spanning full width below -->
+          ${rectKey("lh_g_sharp", 44, 202, 64, 20, 6, "G#", 10)}
+          ${rectKey("lh_c_sharp", 44, 225, 30, 22, 5, "C#", 9.5)}
+          ${rectKey("lh_b", 78, 225, 30, 22, 5, "B", 10)}
+          ${rectKey("lh_bb", 44, 250, 64, 20, 6, "Bb", 10)}
+
+          <!-- Right-Hand Side Keys (E, C, Bb) -->
+          ${rectKey("side_tc", 174, 176, 22, 34, 8, "E", 9.5)}
+          ${rectKey("side_bb", 174, 215, 22, 34, 8, "C", 9.5)}
+          ${rectKey("side_ta", 174, 254, 22, 34, 8, "Bb", 9.5)}
+
+          <!-- Left / Right Hand Stack Divider -->
+          <line x1="108" y1="246" x2="162" y2="246" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3" />
+
+          <!-- Right-Hand Main Stack (4, 5, 6) -->
+          ${circleKey("rh1", 135, 276, 17, "4", 12)}
+          ${circleKey("rh2", 135, 316, 17, "5", 12)}
+          ${circleKey("rh3", 135, 356, 17, "6", 12)}
+
+          <!-- Right-Hand Auxiliary F#, Trill & Low Pinky Keys (Eb, Low C) -->
+          ${circleKey("aux_f_sharp", 176, 315, 11.5, "F#", 9.5)}
+          ${rectKey("trill", 168, 332, 36, 20, 8, "trill", 9.5)}
+          ${rectKey("low_eb", 168, 360, 42, 22, 7, "Eb", 10)}
+          ${rectKey("low_c", 168, 386, 42, 22, 7, "Low C", 9)}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function renderAll() {
+      renderHeaderAndSummary();
+      renderPitchTabs();
+      renderActivePitchCard();
+      updateJsonPreviewIfVisible();
+    }
+
+    function renderHeaderAndSummary() {
+      const filled = getFilledPitches();
+      const count = filled.length;
+      const total = PITCHES.length;
+
+      document.getElementById("header-horn-pill").textContent = state.hornVoice;
+      document.getElementById("header-progress-pill").textContent = `${count} of ${total} pitches filled`;
+      document.getElementById("summary-count-text").textContent = `${count} of ${total} pitches filled`;
+
+      const listEl = document.getElementById("summary-filled-list");
+      if (count === 0) {
+        listEl.textContent = "No pitches entered yet";
+      } else {
+        listEl.textContent = "Completed: " + filled.map(p => p.label).join(", ");
+      }
+    }
+
+    function renderPitchTabs() {
+      const tabsContainer = document.getElementById("pitch-tabs");
+      tabsContainer.innerHTML = PITCHES.map((pitch, idx) => {
+        const isActive = idx === state.activePitchIndex;
+        const filled = isPitchFilled(pitch.id);
+        const classes = [
+          "pitch-tab",
+          isActive ? "active" : "",
+          filled ? "has-data" : ""
+        ].filter(Boolean).join(" ");
+
+        return `
+          <button
+            type="button"
+            class="${classes}"
+            role="tab"
+            aria-selected="${isActive}"
+            data-tab-index="${idx}"
+          >
+            <span>${pitch.label}</span>
+            ${filled ? '<span class="tab-check" aria-hidden="true">&#10003;</span>' : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderActivePitchCard() {
+      const container = document.getElementById("active-pitch-container");
+      const pitchIdx = state.activePitchIndex;
+      const pitch = PITCHES[pitchIdx];
+      const slots = state.fingerings[pitch.id];
+      const concertPitch = pitch.concert[state.hornVoice];
+      const hasPrev = pitchIdx > 0;
+      const hasNext = pitchIdx < PITCHES.length - 1;
+      const canAddAlt = slots.length < 2;
+
+      const slotsHtml = slots.map((slot, slotIdx) => {
+        const isPrimary = slotIdx === 0;
+        const readout = formatKeyReadout(slot.keys);
+        const isEmpty = slot.keys.length === 0;
+
+        return `
+          <div class="slot-card ${isPrimary ? "" : "alternate-slot"}">
+            <div class="slot-toolbar">
+              <span class="slot-badge ${isPrimary ? "" : "alt"}">
+                ${isPrimary ? "#1 Primary" : "#2 Alternate"}
+              </span>
+              <div class="slot-actions">
+                ${hasPrev ? `
+                  <button type="button" class="btn btn-sm" data-action="copy-prev" data-pitch="${pitch.id}" data-slot="${slotIdx}">
+                    Copy ${PITCHES[pitchIdx - 1].label}
+                  </button>
+                ` : ""}
+                <button type="button" class="btn btn-sm" data-action="clear-slot" data-pitch="${pitch.id}" data-slot="${slotIdx}">
+                  Clear
+                </button>
+                ${!isPrimary ? `
+                  <button type="button" class="btn btn-sm btn-danger-ghost" data-action="remove-alt" data-pitch="${pitch.id}" data-slot="${slotIdx}">
+                    Remove
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="diagram-wrapper">
+              ${renderSaxSvg(pitch.id, slotIdx, slot.keys)}
+            </div>
+
+            <div class="readout-bar">
+              <span class="readout-label">Active Keys</span>
+              <span class="readout-value ${isEmpty ? "empty" : ""}">${readout}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="pitch-header">
+            <div class="pitch-title-row">
+              <h3 class="pitch-heading">Written ${pitch.label}</h3>
+              <span class="concert-badge">${concertPitch}</span>
+            </div>
+            <div>
+              ${canAddAlt ? `
+                <button type="button" class="btn btn-brass-outline" data-action="add-alt" data-pitch="${pitch.id}">
+                  + Add Alternate Fingering
+                </button>
+              ` : `
+                <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Max 2 fingerings per pitch</span>
+              `}
+            </div>
+          </div>
+
+          <div class="slots-grid ${slots.length === 1 ? "single-slot" : ""}">
+            ${slotsHtml}
+          </div>
+
+          <div class="pitch-footer-nav">
+            <button type="button" class="btn" data-action="prev-pitch" ${!hasPrev ? "disabled" : ""}>
+              &larr; ${hasPrev ? "Previous (" + PITCHES[pitchIdx - 1].label + ")" : "Previous"}
+            </button>
+            <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">
+              Pitch ${pitchIdx + 1} of ${PITCHES.length}
+            </span>
+            <button type="button" class="btn btn-navy" data-action="next-pitch" ${!hasNext ? "disabled" : ""}>
+              ${hasNext ? "Next (" + PITCHES[pitchIdx + 1].label + ") &rarr;" : "All Pitches Viewed"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateJsonPreviewIfVisible() {
+      const panel = document.getElementById("json-panel");
+      if (panel.classList.contains("visible")) {
+        document.getElementById("json-code").textContent = JSON.stringify(buildSubmissionPayload(), null, 2);
+      }
+    }
+
+    // =========================================================================
+    // VALIDATION & SUBMISSION
+    // =========================================================================
+    function validateSurvey() {
+      const errors = [];
+
+      const hornGroup = document.getElementById("horn-voice-group");
+      const errorHorn = document.getElementById("error-horn");
+      if (!state.hornVoice) {
+        hornGroup.classList.add("input-error");
+        errorHorn.classList.add("visible");
+        errors.push("Select your Horn Voice (Alto or Tenor Saxophone).");
+      } else {
+        hornGroup.classList.remove("input-error");
+        errorHorn.classList.remove("visible");
+      }
+
+      const modelInput = document.getElementById("sax-model-input");
+      const errorModel = document.getElementById("error-model");
+      if (!state.saxModelYear.trim()) {
+        modelInput.classList.add("input-error");
+        errorModel.classList.add("visible");
+        errors.push("Enter your Sax Brand, Model, and Approximate Year.");
+      } else {
+        modelInput.classList.remove("input-error");
+        errorModel.classList.remove("visible");
+      }
+
+      const nameInput = document.getElementById("player-name-input");
+      const errorName = document.getElementById("error-name");
+      if (!state.respondentName.trim()) {
+        nameInput.classList.add("input-error");
+        errorName.classList.add("visible");
+        errors.push("Enter your Name or Handle (anonymous submissions are disabled).");
+      } else {
+        nameInput.classList.remove("input-error");
+        errorName.classList.remove("visible");
+      }
+
+      const filledCount = getFilledPitches().length;
+      if (filledCount === 0) {
+        errors.push("Enter at least one altissimo fingering on the diagram before submitting.");
+      }
+
+      return errors;
+    }
+
+    async function handleSurveySubmit() {
+      const errorBox = document.getElementById("submit-error-box");
+      const errorDetail = document.getElementById("submit-error-detail");
+      const successBox = document.getElementById("submit-success-box");
+      const successDetail = document.getElementById("submit-success-detail");
+      const submitBtn = document.getElementById("submit-survey-btn");
+
+      errorBox.classList.remove("visible");
+      successBox.classList.remove("visible");
+
+      const errors = validateSurvey();
+      if (errors.length > 0) {
+        errorDetail.innerHTML = `<ul style="margin: 6px 0 0 18px; padding: 0;">${errors.map(e => `<li>${e}</li>`).join("")}</ul>`;
+        errorBox.classList.add("visible");
+        return;
+      }
+
+      const payload = buildSubmissionPayload();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE") {
+          // Local / preview fallback when Google Apps Script URL is not yet configured
+          await new Promise(resolve => setTimeout(resolve, 350));
+          successDetail.innerHTML = `
+            Recorded <strong>${payload.completedPitchCount}</strong> pitch(es) for <strong>${payload.playerSetup.respondentName}</strong>
+            (${payload.playerSetup.hornVoice} &mdash; ${payload.playerSetup.saxModelYear}).<br />
+            <span style="font-size: 12px;">Note: Replace <code>GOOGLE_SCRIPT_URL</code> in <code>index.html</code> with your Google Apps Script Web App URL to send responses directly to Google Sheets.</span>
+          `;
+          successBox.classList.add("visible");
+        } else {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          successDetail.innerHTML = `
+            Thank you, <strong>${payload.playerSetup.respondentName}</strong>! Your <strong>${payload.completedPitchCount}</strong> altissimo fingering(s) for
+            <strong>${payload.playerSetup.hornVoice}</strong> (${payload.playerSetup.saxModelYear}) have been recorded.
+          `;
+          successBox.classList.add("visible");
+        }
+      } catch (err) {
+        errorDetail.textContent = "Network error while sending survey: " + (err && err.message ? err.message : "Please try again.");
+        errorBox.classList.add("visible");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Altissimo Survey";
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Step 1: Horn Voice Radio Selection
+      const hornOptions = document.querySelectorAll(".horn-option");
+      hornOptions.forEach(opt => {
+        opt.addEventListener("click", () => {
+          const val = opt.getAttribute("data-horn");
+          state.hornVoice = val;
+          hornOptions.forEach(o => o.classList.toggle("selected", o === opt));
+          const radio = opt.querySelector("input[type='radio']");
+          if (radio) radio.checked = true;
+          document.getElementById("horn-voice-group").classList.remove("input-error");
+          document.getElementById("error-horn").classList.remove("visible");
+          renderAll();
+        });
+      });
+
+      // Step 1: Text Inputs
+      const modelInput = document.getElementById("sax-model-input");
+      modelInput.addEventListener("input", e => {
+        state.saxModelYear = e.target.value;
+        if (state.saxModelYear.trim()) {
+          modelInput.classList.remove("input-error");
+          document.getElementById("error-model").classList.remove("visible");
+        }
+        updateJsonPreviewIfVisible();
+      });
+
+      const nameInput = document.getElementById("player-name-input");
+      nameInput.addEventListener("input", e => {
+        state.respondentName = e.target.value;
+        if (state.respondentName.trim()) {
+          nameInput.classList.remove("input-error");
+          document.getElementById("error-name").classList.remove("visible");
+        }
+        updateJsonPreviewIfVisible();
+      });
+
+      // Step 2: Pitch Tab Clicks
+      document.getElementById("pitch-tabs").addEventListener("click", e => {
+        const tabBtn = e.target.closest("[data-tab-index]");
+        if (!tabBtn) return;
+        state.activePitchIndex = Number(tabBtn.getAttribute("data-tab-index"));
+        renderAll();
+      });
+
+      // Step 2: SVG Key Toggles & Fingering Card Buttons (Event Delegation)
+      const activePitchContainer = document.getElementById("active-pitch-container");
+      activePitchContainer.addEventListener("click", e => {
+        // 1. Toggle SVG Key
+        const keyEl = e.target.closest(".sax-key");
+        if (keyEl) {
+          const pitchId = keyEl.getAttribute("data-pitch");
+          const slotIdx = Number(keyEl.getAttribute("data-slot"));
+          const keyId = keyEl.getAttribute("data-key");
+          const slot = state.fingerings[pitchId][slotIdx];
+          if (!slot) return;
+
+          const idx = slot.keys.indexOf(keyId);
+          if (idx === -1) {
+            slot.keys.push(keyId);
+          } else {
+            slot.keys.splice(idx, 1);
+          }
+          renderAll();
+          return;
+        }
+
+        // 2. Action Buttons
+        const actionBtn = e.target.closest("[data-action]");
+        if (!actionBtn) return;
+        const action = actionBtn.getAttribute("data-action");
+        const pitchId = actionBtn.getAttribute("data-pitch");
+        const slotIdx = Number(actionBtn.getAttribute("data-slot"));
+
+        if (action === "add-alt") {
+          if (state.fingerings[pitchId].length < 2) {
+            state.fingerings[pitchId].push({ keys: [] });
+            renderAll();
+          }
+        } else if (action === "remove-alt") {
+          if (slotIdx > 0) {
+            state.fingerings[pitchId].splice(slotIdx, 1);
+            renderAll();
+          }
+        } else if (action === "clear-slot") {
+          state.fingerings[pitchId][slotIdx].keys = [];
+          renderAll();
+        } else if (action === "copy-prev") {
+          const currentPitchIdx = PITCHES.findIndex(p => p.id === pitchId);
+          if (currentPitchIdx > 0) {
+            const prevPitchId = PITCHES[currentPitchIdx - 1].id;
+            const prevPrimaryKeys = state.fingerings[prevPitchId][0].keys || [];
+            state.fingerings[pitchId][slotIdx].keys = [...prevPrimaryKeys];
+            renderAll();
+          }
+        } else if (action === "prev-pitch") {
+          if (state.activePitchIndex > 0) {
+            state.activePitchIndex -= 1;
+            renderAll();
+          }
+        } else if (action === "next-pitch") {
+          if (state.activePitchIndex < PITCHES.length - 1) {
+            state.activePitchIndex += 1;
+            renderAll();
+          }
+        }
+      });
+
+      // Keyboard accessibility (Enter / Space) on SVG keys
+      activePitchContainer.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          const keyEl = e.target.closest(".sax-key");
+          if (keyEl) {
+            e.preventDefault();
+            keyEl.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+          }
+        }
+      });
+
+      // Step 3: Submit & JSON Preview Buttons
+      document.getElementById("submit-survey-btn").addEventListener("click", handleSurveySubmit);
+
+      const jsonPanel = document.getElementById("json-panel");
+      const jsonCode = document.getElementById("json-code");
+
+      document.getElementById("toggle-json-btn").addEventListener("click", () => {
+        const willShow = !jsonPanel.classList.contains("visible");
+        if (willShow) {
+          jsonCode.textContent = JSON.stringify(buildSubmissionPayload(), null, 2);
+          jsonPanel.classList.add("visible");
+        } else {
+          jsonPanel.classList.remove("visible");
+        }
+      });
+
+      document.getElementById("hide-json-btn").addEventListener("click", () => {
+        jsonPanel.classList.remove("visible");
+      });
+
+      document.getElementById("copy-json-btn").addEventListener("click", () => {
+        const text = JSON.stringify(buildSubmissionPayload(), null, 2);
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          const copyBtn = document.getElementById("copy-json-btn");
+          const origText = copyBtn.textContent;
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = origText; }, 1500);
+        } catch (err) {
+          // Ignore copy errors if blocked
+        } finally {
+          document.body.removeChild(tempArea);
+        }
+      });
+
+      // Initial render
+      renderAll();
+    });
+  </script>
+</body>
+</html>
